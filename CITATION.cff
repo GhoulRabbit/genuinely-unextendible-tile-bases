@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "Local spanning and witness gaps for genuinely unextendible product bases"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases"
+url: "https://ghoulrabbit.github.io/genuinely-unextendible-tile-bases/"
+preferred-citation:
+  type: report
+  title: "Local spanning and witness gaps for genuinely unextendible product bases"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/v1.0"

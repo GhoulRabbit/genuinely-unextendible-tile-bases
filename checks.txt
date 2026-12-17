@@ -1,0 +1,22 @@
+q 4 order 3 messages 64 subspaces 2 rays 65
+q 16 order 3 messages 4096 subspaces 7 rays 4417
+q 16 order 15 messages 4096 subspaces 2 rays 4097
+centered boxes q=4, passing (512, 2)
+q=3 failure count among 27 transversals 1
+n 3 p 5 invertible transversals 27
+n 4 p 5 invertible transversals 256
+n 4 p 7 invertible transversals 256
+rank-deficient example: all 27 transversals, two equal first-party words
+sparse n 3 p 5
+R / m in [1.394171368, 1.394171369]
+sparse n 4 p 5
+six 2-sets, multiplicities [4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1] rho 1/8 coefficient 16/7
+R / m in [1.099843816, 1.099843817]
+sparse n 4 p 7
+six 2-sets, multiplicities [4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1] rho 1/8 coefficient 16/7
+R / m in [1.050616247, 1.050616248]
+mds n 4 p 17
+six 2-sets, multiplicities [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] rho 1/16 coefficient 32/15
+R / m in [1.007512403, 1.007512404]
+paired input and address tests 843750
+exact partial sum tests 996

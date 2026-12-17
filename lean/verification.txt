@@ -1,0 +1,35 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Tile/Fibres.lean  SHA-256 2c76ba7fe0190f589e75c4f00a4a2f1c69f4eb53f55ada915142d58807dc2861
+Tile/Recover.lean  SHA-256 377454dd5181edd060a719db6100d8a340580cd9522a5eead28ab8f7d563f9b8
+Tile/Choose.lean  SHA-256 450a02f1fcdb194bbcad60c5df5806a5069fab1328ee2a71acb3ffa4fb8e5d4b
+Tile/Chart.lean  SHA-256 b523b99ebf800c041430dd5d5bc52a8d8e60c45c113b7000a59f01ed9ea7b503
+Tile.lean  SHA-256 9fe420c79b488345b314fbe00edb742046a371b0d898f5ec58b68c8535be47db
+
+ProductTile.mem_live  [Classical.choice, Quot.sound, propext]
+ProductTile.mem_level  [Quot.sound, propext]
+ProductTile.mem_slice  [Classical.choice, Quot.sound, propext]
+ProductTile.level_bound  [Classical.choice, Quot.sound, propext]
+ProductTile.count_slice  [Classical.choice, Quot.sound, propext]
+ProductTile.exists_smallest  [Classical.choice, Quot.sound, propext]
+ProductTile.slice_sub_live  [Classical.choice, Quot.sound, propext]
+ProductTile.min_bound  [Classical.choice, Quot.sound, propext]
+ProductTile.rigid  [Classical.choice, Quot.sound, propext]
+ProductTile.upper  [Classical.choice, Quot.sound, propext]
+ProductTile.compare_lines  [Classical.choice, Quot.sound, propext]
+ProductTile.flat  [Classical.choice, Quot.sound, propext]
+ProductTile.total_nonzero  [Classical.choice, Quot.sound, propext]
+ProductTile.misses_stopper  [Classical.choice, Quot.sound, propext]
+ProductTile.restrict_span  [Classical.choice, Quot.sound, propext]
+ProductTile.select_reads  [Classical.choice, Quot.sound, propext]
+ProductTile.choose_opposite  [Classical.choice, Quot.sound, propext]
+ProductTile.standard_word  [Classical.choice, Quot.sound, propext]
+ProductTile.changed_word  [Classical.choice, Quot.sound, propext]
+ProductTile.changed_inj  [Classical.choice, Quot.sound, propext]
+ProductTile.recover_row  [Classical.choice, Quot.sound, propext]
+ProductTile.chart_no_extension  [Classical.choice, Quot.sound, propext]
+
+4 proof modules, one aggregate import, 22 theorems.
+Exit status 0.

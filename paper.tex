@@ -1,0 +1,1037 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\addr}{\mathcal J}
+\newcommand{\Mat}{\mathcal M}
+\hypersetup{pdftitle={Local spanning and witness gaps for genuinely unextendible product bases},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Local spanning and witness gaps for genuinely unextendible product bases\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+18 December 2026 \quad Version 1.0
+\end{center}
+
+\section*{Abstract}
+Mao-Sheng Li constructed genuinely unextendible product bases from
+maximum distance separable codes over prime fields. We prove that,
+once the transversal minors are invertible, the exact condition over
+any finite field is that each party's columns span the message space.
+This resolves Li's prime-power question. The proof counts a smallest
+nonzero amplitude class along a line and also works for nonlinear
+codes. We classify every bipartite product ray in the span of the
+deleted tile modes. All are fully product, even when proper rectangular
+unions of tiles occur. A sparse construction reduces the sufficient
+local dimension for $n$ parties from $O(n^3)$ to $O(n^2)$.
+For fixed $n\ge3$ over a growing prime field of order $p$, with $n$
+columns per party, we compute the minimum overlap of the basis
+projector with biseparable states to two orders. It is
+$p^{-n}(1-\frac n{n-1}p^{-1}+O_n(p^{-2}))$, uniformly in the columns.
+The first correction on each cut is determined by a collision
+probability for spans of local columns. We also obtain an exact
+power law for Li's separable measurement ratio through at least
+$2q^n-1$ copies over any field of order $q$, and a large-prime expansion
+of its regularized exponent.
+
+\section{Two ways a product vector can survive}\label{sec:intro}
+Place a constant amplitude on each tile of a rectangular array.
+Ask whether the resulting matrix can have rank one and total sum zero.
+Two tiles with exactly the same row set are fatal. One can take a
+difference of their indicators, with suitable weights, and factor out
+the common row vector. The opposite extreme is an array in which every
+rectangular union of tiles is a single tile or the whole array.
+Between these extremes lies the problem considered here. Large proper
+rectangles may be forced by the arithmetic of the labels. A product
+vector on one of them can survive every local test while still failing
+the single test of total sum zero.
+
+This question arises in the construction of entangled states with
+positive partial transpose. A genuinely unextendible product basis
+(GUPB) is an incomplete orthonormal family of fully product vectors
+whose orthogonal complement contains no nonzero product vector across
+\emph{any} nontrivial bipartition. The two factors in this last test
+may each be entangled among their own parties. The normalized
+complementary projector then gives a genuinely multipartite entangled
+state. In the constructions below it is invariant under every partial
+transpose. This is the multipartite version of the mechanism of
+Bennett et al.~\cite{bennett}.
+
+Shi, Zhang and Chen~\cite[Theorem 3]{tiles} characterized the bipartite
+tile construction by the impossibility of splitting a rectangular
+union into two smaller rectangles made of tiles. Li~\cite[Theorem 1]{li}
+used a linear $[n^2,n]$ maximum distance separable (MDS) code over a
+prime field to obtain GUPBs for arbitrary $n\ge3$. His conclusion asks
+for an extension to prime powers without an extra mixing hypothesis
+and for sharper estimates on the witness parameter. The arithmetic
+obstruction can already be seen on three parties. Evaluate quadratic
+polynomials at nine distinct elements of $\F_{11}$, but allow the
+coefficients to lie in $\F_{121}$. Where Li's proof fills a line by
+repeated translation, one nonzero translation now visits only eleven
+of its 121 points. Section~\ref{sec:field} shows that this obstruction
+produces actual rectangular unions. Our proof uses the amplitudes
+inside them.
+
+The separate
+construction of Shi et al.~\cite{three} gives fourteen states in three
+qutrits and settles the minimum cardinality there. We study the
+many-party problem within the code construction.
+
+\subsection{The array and the states}
+Let $I=\{1,\ldots,n\}$, $n\ge3$, and let $Q$ be an alphabet of size
+$q\ge2$. There are $q^n$ messages $t\in\Mat$. Party $i$ has a finite
+nonempty set of addresses $J_i$ and reads one symbol $f_{ij}(t)\in Q$
+at each address $j\in J_i$. Put $\addr=\prod_i J_i$.
+Our standing hypothesis is that each map
+\begin{equation}\label{eq:trans}
+ M_a\colon t\longmapsto (f_{i,a_i}(t))_{i\in I},\qquad a\in\addr,
+ \quad\text{is bijective onto } Q^I .
+\end{equation}
+The local space $\cH_i$ has orthonormal basis $|j,z\rangle$ indexed
+by $J_i\times Q$. The local set $F_i(t)$ and its unit vector are
+\[
+ F_i(t)=\{(j,f_{ij}(t)):j\in J_i\},\qquad
+ e_i(t)=|J_i|^{-1/2}\sum_{j\in J_i}|j,f_{ij}(t)\rangle .
+\]
+Condition \eqref{eq:trans} partitions the computational basis into the
+tiles $\prod_i F_i(t)$. Write $e(t)=\bigotimes_i e_i(t)$, and put
+\[
+ m=q^n,\qquad U=\Span\{e(t):t\in\Mat\},\qquad
+ s=m^{-1/2}\sum_t e(t).
+\]
+The $e(t)$ are orthonormal. In each tile take a tensor product of local
+orthonormal bases starting with $e_i(t)$, and delete $e(t)$. Adjoin the
+uniform vector $s$, called the stopper. This gives an orthonormal
+product family $\mathcal B$ of size $q^n|\addr|-m+1$. Its projector is
+\begin{equation}\label{eq:P}
+ P=1-P_U+|s\rangle\langle s|,\qquad
+ \ker P= U\cap s^\perp ,
+\end{equation}
+where $P_U$ projects onto $U$. Both projectors are invariant under
+partial transposition since $s$ and each $e(t)$ are real product
+vectors.
+
+In the linear setting $Q=\F_q$, $\Mat=\F_q^n$ and
+$f_{ij}(t)=g_{ij}^{\mathsf T}t$. Thus \eqref{eq:trans} asks that
+one column from each party always be a basis. Our first conclusion
+requires no conditions on the other mixed minors.
+
+\begin{theorem}[Local spanning]\label{th:span}
+In the linear setting under \eqref{eq:trans}, $\mathcal B$ is a GUPB
+if and only if for every $i$ the columns $g_{ij}$, $j\in J_i$, span
+$\F_q^n$. In particular every linear $[n^2,n]$ MDS code over any finite
+field works with any partition into $n$ groups of $n$ columns.
+\end{theorem}
+
+Section~\ref{sec:fibre} proves a nonlinear form of the criterion.
+Section~\ref{sec:field} describes all products in $U$ in the linear
+case. Section~\ref{sec:construction} constructs examples with local
+dimension $nq$ whenever $q\ge n+1$ is a prime power.
+
+\subsection{The witness question}
+A biseparable state is a convex combination of pure states product
+across possibly different cuts. For a cut $X|Y$ let
+\[
+ \varepsilon_{X|Y}=\min_{\|x\|=\|y\|=1}
+ \langle x\otimes y,P(x\otimes y)\rangle,\qquad
+ \varepsilon_G=\min_{X|Y}\varepsilon_{X|Y}.
+\]
+The largest $c$ such that $P-c\,\mathrm{Id}$ has nonnegative
+expectation on every biseparable state is $\varepsilon_G$. Taking an individual tile gives the upper bound $1/m$.
+The improvement over this test detects which cut comes closest to
+having an extension.
+
+\begin{theorem}[Witness gap]\label{th:gap}
+Fix $n\ge3$. Take any linear system satisfying \eqref{eq:trans} and
+local spanning over the prime field $\F_p$, with $|J_i|=n$ for all
+$i$. As $p$ tends to infinity through primes,
+\begin{equation}\label{eq:gap}
+ \varepsilon_G=p^{-n}\left(1-\frac{n}{n-1}\frac1p+O_n(p^{-2})\right).
+\end{equation}
+The error is uniform over these systems. For all sufficiently large
+$p$ depending only on $n$, every minimizing cut isolates a single
+party. On each specified cut, every unit vector of $\ker P$ attaining
+the maximum squared Schmidt coefficient lies within $O_n(p^{-n/2})$
+of a tile vector up to phase.
+\end{theorem}
+
+Section~\ref{sec:expansion} gives the coefficient for every cut.
+Section~\ref{sec:copies} uses it to estimate Li's regularized
+measurement ratio and proves an exact finite-copy law.
+The main issue with expanding at a single tile is to justify the
+choice of center. A maximizing vector could, in principle, spread over
+a growing number of tiles. In Section~\ref{sec:swap}, exchanging parts
+of two copies at different addresses yields elementary shears of the
+message space. Their cost is small enough for averaging over the
+special linear group to rule out such spreading. A local calculation
+then reduces the first correction to a count of subspaces.
+
+The existence and gap results have different field hypotheses. Over a proper
+extension field, the shears can preserve a proper additive subgroup,
+and the product locus in $U$ can acquire many more points.
+
+\section{A smallest amplitude class}\label{sec:fibre}
+Choose a base address word $a$. We identify a message with its
+symbols $z=M_a t$. Write
+\[
+ L_{ij}(z)=f_{ij}(M_a^{-1}z).
+\]
+With all other coordinates fixed, $L_{ij}$ is a permutation in $z_i$,
+by \eqref{eq:trans}. We use the following recovery property at $a$.
+For each $i$ and each nonempty $D\subset I\setminus\{i\}$ there
+exist $|D|$ addresses at party $i$ such that their symbols determine
+$z_D$ when $z_{I\setminus D}$ is fixed. It suffices below that, for
+each choice of the fixed coordinates, suitable addresses exist.
+For a given cut, we need the property only with $D$ equal to the
+opposite side of the cut.
+
+\begin{lemma}\label{lem:lines}
+Let $B$ be a nonempty subset of $Q^d$, $d\ge1$. Suppose that each
+coordinate line meeting $B$ contains at least $h$ points of $B$.
+Then $|B|\ge h^d$. At equality $B$ is the product of $d$ sets of
+size $h$. If the hypothesis holds separately for every nonempty
+level set of a function on $B$, equality also forces that function
+to be constant.
+\end{lemma}
+\begin{proof}
+Every nonempty slice at a fixed last coordinate has the same property
+in $d-1$ coordinates, and at least $h$ slices occur. This proves the
+bound by induction from dimension one. At equality exactly $h$ slices
+occur and every occupied last-coordinate line meets all of them.
+Thus the slices coincide and each attains equality. For the last
+assertion, each occupied level alone needs $h^d$ points.
+\end{proof}
+
+\begin{theorem}[Recovery at one address]\label{th:recover}
+Assume \eqref{eq:trans} and the recovery property at $a$ for the cut
+$X|Y$. If a nonzero vector $v=\sum_t c_t e(t)$ factors across $X|Y$,
+then all its nonzero $c_t$ are equal. For some $h\ge1$ its support in
+base symbols is a Cartesian product of $n$ sets of size $h$.
+Consequently $\ker P$ contains no such vector. If recovery holds at
+every base address for this cut, $v$ itself is fully product.
+\end{theorem}
+
+\begin{proof}
+Split the base symbols into $x=z_X$ and $y=z_Y$. On the slice at
+$a$, each computational coefficient of $v$ is $|\addr|^{-1/2}c_t$.
+Since every tile meets this slice, the product factorization gives
+\begin{equation}\label{eq:factor}
+ c_{M_a^{-1}(x,y)}=A(x)B(y),
+ \qquad A\ne0,\quad B\ne0.
+\end{equation}
+Here we use the restrictions of the actual two factors, absorbing the
+common normalization in one factor. Changing just the address of
+$i\in X$ to $j$ changes the restriction on the left only. In particular
+for $y\in\supp B$,
+\begin{equation}\label{eq:level}
+ A(x)=A^{ij}\bigl(x_{X\setminus\{i\}},L_{ij}(x,y)\bigr).
+\end{equation}
+The same function $A^{ij}$ works for every such $y$.
+
+Among both $A$ and $B$, over all coordinate lines, choose a smallest
+nonempty class on which the amplitude takes a particular nonzero
+value. Write $h$ for its size. Interchange the sides if necessary
+so that the class lies on a line of $A$ in coordinate $i$. Fix a
+point $x^*$ in it. For each $j$, the symbols $L_{ij}(x^*,y)$, as
+$y$ ranges over $\supp B$, lie in a set of size $h$. Indeed, fix one
+such $y$ and run $x_i$ through $Q$ in \eqref{eq:level}. The permutation
+property shows that the class of the prescribed amplitude on the
+right has exactly the same size. Its defining function and the other
+coordinates are independent of $y$.
+
+Use the $|Y|$ recovery addresses at this fixed $x^*$. Their joint
+output is injective on $\supp B$ and takes at most $h^{|Y|}$ values.
+On the other hand, Lemma~\ref{lem:lines} gives
+\[
+ h^{|Y|}\le |\supp B|\le h^{|Y|}.
+\]
+Thus $B$ is constant on a box of side $h$. Every occupied line in
+that box supplies a smallest class for the reverse argument. It
+follows that $A$ is constant on a box of side $h$ as well.
+This proves the coefficient assertion. Their sum is nonzero, so
+\eqref{eq:P} excludes $v$ from the kernel.
+
+Finally suppose recovery holds at every base. The side length at
+each base is the same, since its $n$th power is the number of active
+messages. For a fixed party and a fixed address, the set of symbols
+used there depends only on these messages. Each such set has size
+$h$. At every address word the whole product of the corresponding
+sets occurs. Hence the computational support is a product of local
+sets, with a single nonzero amplitude throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:span}]
+At each base the local linear forms still span the dual space. Their
+restrictions to a coordinate subspace on $D$ span its dual, so we
+can select $|D|$ independent restrictions. Apply
+Theorem~\ref{th:recover} at every cut. Conversely, if a local family
+fails to span, two distinct messages $t,u$ have the same local
+symbols at that party. Then $e(t)-e(u)$ factors across that party's
+cut and belongs to $\ker P$. For an MDS code every $n$ columns are
+independent, giving both hypotheses.
+\end{proof}
+
+A nonlinear code with $q^n$ words for which any $n$ positions
+determine the word has the same property when arranged in groups of
+at least $n$ positions. Indeed use the $n-|D|$ fixed base positions
+and $|D|$ new positions in group $i$. These are $n$ distinct
+positions. This proves the nonlinear MDS version without arithmetic
+on the alphabet.
+
+\section{All product rays before the stopper}\label{sec:field}
+The preceding argument explains why the prime-power assertion can
+hold even if the rectangle rigidity in Li's proof fails. Take a
+Vandermonde matrix on nine distinct elements of $\F_{11}$, of row
+rank three, and view it over $\F_{121}$. The messages in $\F_{11}^3$
+give a rectangular union of $11^3$ tiles strictly inside the array.
+Every assignment of subfield symbols at any three base addresses
+solves to a subfield message. The indicator of this union is a fully
+product vector in $U$. Theorem~\ref{th:recover} rules out any choice
+of amplitudes on this rectangle that both factors and annihilates
+the stopper.
+
+We now give the full list. Assume the linear hypotheses of
+Theorem~\ref{th:span}, including local spanning. Fix a base and write
+the forms in base symbols. We can rescale the output alphabet separately
+at each address. Normalize every form in group $i$ to
+\begin{equation}\label{eq:normalized}
+ z_i+\sum_{k\ne i} c_{ijk}z_k.
+\end{equation}
+Its $i$th coefficient was nonzero by \eqref{eq:trans}. For every
+ordered pair $i,k$ with $i\ne k$, some $c_{ijk}$ is nonzero by
+spanning. Fix a tree on $I$, orient its edges arbitrarily and select
+a nonzero coefficient for each oriented edge. Rescale $z_i=d_i w_i$
+and renormalize the outputs, choosing the $d_i$ recursively along the
+tree so that each selected coefficient becomes $1$. Denote the
+new coefficients by $b_{ijk}=c_{ijk}d_k/d_i$. Let $K$ be the subfield
+of $\F_q$ generated by the $b_{ijk}$ over the prime field.
+
+\begin{theorem}[Product locus]\label{th:locus}
+In the $w$ coordinates the product rays in $U$ across any fixed
+nontrivial cut are exactly the rays of
+\begin{equation}\label{eq:cosets}
+ \sum_{w\in v+H^n}e(t(w)),\qquad
+ H\le_K\F_q,\quad v\in\F_q^n/H^n ,
+\end{equation}
+where $t(w)$ denotes the message in these coordinates and a
+representative is used for $v$. Here $H$ ranges over all
+$K$-linear subspaces, including zero. In particular the set of rays
+is the same for all cuts. With $r=|K|$ and $\ell=[\F_q:K]$ its size is
+\[
+ \sum_{k=0}^{\ell}\genfrac{[}{]}{0pt}{}{\ell}{k}_{\!r}
+       \left(\frac{q}{r^k}\right)^n ,
+\]
+where the Gaussian coefficient counts the $k$-dimensional
+subspaces of $K^\ell$.
+\end{theorem}
+
+\begin{proof}
+Take a product ray. By Theorem~\ref{th:recover} the nonzero
+coefficients agree, and the corresponding messages form a box
+$\prod_i A_i$ with $|A_i|=h$. Translate the box so that $0\in A_i$
+for all $i$. This amounts to translating the output symbols separately
+at each address. At a base with only the address at $i$ changed, the
+new symbol also takes exactly $h$ values, by the same theorem. Thus
+\[
+ \left| A_i+\sum_{k\ne i} b_{ijk}A_k\right|=h .
+\]
+For a nonzero $b=b_{ijk}$ the sumset contains $A_i$ and $bA_k$, both
+of size $h$, and contains $A_i+bA_k$. Hence $A_i=bA_k$ and
+$A_i+A_i=A_i$. Finiteness makes each $A_i$ an additive subgroup.
+The tree coefficients make these subgroups a single group $H$.
+Stability under the other coefficients gives stability under all
+of $K$, since the finite subring they generate is a field.
+
+Conversely the forms send $v+H^n$ into a translate of $H$ at each
+local address. For every transversal all $h^n$ combinations of those
+local outputs occur by injectivity, where $h=|H|$. The corresponding
+computational support is a product and the amplitude is constant.
+This also proves the count, since the difference set of the support
+in $w$ coordinates recovers $H^n$.
+\end{proof}
+
+In particular, when $K=\F_q$, the individual tiles and the stopper
+give the entire list. When $K$ is proper, taking $H=K$ already gives
+extra rays. More generally the same boxes classify every nonempty
+rectangular union across any cut, by applying the theorem to its
+indicator. This makes the distinction between counting rectangles
+and detecting orthogonality to the stopper exact.
+
+\section{Quadratic local dimension}\label{sec:construction}
+A length $n^2$ evaluation code uses $n^2$ distinct evaluation points.
+Theorem~\ref{th:span} allows most of its minors to vanish.
+
+\begin{theorem}\label{th:sparse}
+For every prime power $q\ge n+1$ there is a GUPB in
+$(\C^{nq})^{\otimes n}$ of size $(nq)^n-q^n+1$. The construction
+uses only forms of weight one and two. Its deleted span $U$ has
+exactly $q^n+1$ biseparable rays. In particular one can take local
+dimension at most $2n^2$, and any larger local dimensions, possibly
+unequal, are also admissible.
+\end{theorem}
+\begin{proof}
+Choose a generator $\gamma$ of $\F_q^\times$. At party $i$ read the
+$n$ forms
+\begin{equation}\label{eq:directed}
+ z_i,\qquad z_i-a_{ik} z_k\quad(k\ne i),
+ \qquad
+ a_{ik}=\begin{cases}\gamma&i<k,\\1&i>k.\end{cases}
+\end{equation}
+These span. To check a transversal, draw an arrow $i\to k$ if
+the form involving $k$ was selected, and leave a sink at each
+singleton choice. A homogeneous solution vanishes at every sink.
+Along a directed cycle the product of the weights is $\gamma^b$,
+where $b$ counts strict ascents of the index. There is an ascent
+and a descent, so $1\le b\le n-1<q-1$. The homogeneous solution
+vanishes on the cycle. Following arrows proves that every coordinate
+is zero. This proves \eqref{eq:trans}.
+
+In the singleton base, the product of the two off-diagonal
+coefficients along any two-cycle is $\gamma$. The tree scaling of
+Section~\ref{sec:field} preserves this product. Hence $K=\F_q$, and
+Theorem~\ref{th:locus} gives the count. Take the least power of
+two strictly greater than $n$ to get the dimension bound. To enlarge
+any local spaces, adjoin every computational basis vector with at
+least one index outside the old local spaces. The orthogonal
+complement stays in the old tensor product. If it contained a cut
+product in the enlarged space, projecting each party onto the old
+space would give the same nonzero vector, still a cut product.
+\end{proof}
+
+For instance, three parties can use $q=4$ and local dimension
+twelve. This example illustrates the sparse family. The three-qutrit
+construction of \cite{three} is much smaller.
+
+\begin{proposition}\label{prop:lower}
+Every linear system satisfying Theorem~\ref{th:span} with its spanning
+hypothesis obeys
+\[
+ q^n-1\le n(q-1)^n,\qquad
+ \dim\cH_i\ge nq\ge\frac{n^2}{\log n-\log(1-q^{-n})}
+ \quad(i\in I).
+\]
+The counting bound also applies if each party has $n$ positions
+whose joint symbols determine a message, without linearity.
+\end{proposition}
+\begin{proof}
+At each party keep $n$ positions giving a bijection with $Q^n$.
+Fix one message. Every other message must differ from it at
+\emph{all} retained positions of some party, since otherwise the
+two agree on a transversal. Each party accounts for exactly
+$(q-1)^n$ such messages. Divide the resulting bound by $q^n$ and
+use $(1-1/q)^n\le \exp(-n/q)$.
+\end{proof}
+
+This limitation concerns arrays with the stated recovery structure.
+It leaves open the local dimension required for general GUPBs.
+
+\section{Forcing a large coefficient by two-copy swaps}\label{sec:swap}
+From now on $q=p$ is prime and each group is a basis of $n$ forms.
+All implicit constants in this and the following sections depend only
+on $n$. For a cut $X|Y$, identify a vector $v$ with its coefficient
+matrix in the two computational bases. Let $\sigma(v)$ be its largest
+singular value. For unit vectors put $E(v)=1-\sigma(v)^2$. We have
+\begin{equation}\label{eq:doublemax}
+ \varepsilon_{X|Y}=\min\{E(v):v\in U\cap s^\perp,\ \|v\|=1\}.
+\end{equation}
+Indeed both sides are one minus the largest squared inner product
+between a unit product and a unit kernel vector. This follows by
+maximizing first over one of the two compact sets and then the other.
+
+Write $v=\sum_t c_t e(t)$ with $\sum_t|c_t|^2=1$ and $\sum_t c_t=0$.
+On a slice of the computational basis at addresses $a$, the normalized
+coefficient array is
+\[
+ C_a(z)=c_{M_a^{-1}z}.
+\]
+A product approximation to $v$ induces compatible product
+approximations to all these arrays. Compatibility, including the
+phases on different slices, is essential.
+
+\begin{lemma}\label{lem:slices}
+There exist unit arrays $A_u$ on $\F_p^X$ and $B_w$ on $\F_p^Y$,
+one for each address subword $u$ on $X$ and $w$ on $Y$, such that
+\begin{equation}\label{eq:sliceerr}
+ \frac1{|\addr|}\sum_{a\in\addr}
+ \|C_a-A_{a_X}\otimes B_{a_Y}\|_2^2\le4 E(v).
+\end{equation}
+One can choose a base $a$ at which this norm and all the norms at
+one-address changes are $O_n(\sqrt{E(v)})$.
+\end{lemma}
+\begin{proof}
+A best approximation by a matrix of rank at most one has squared
+error $E(v)$ by singular value decomposition. Restrict its factors to
+the address slices, rescaling their product by $\sqrt{|\addr|}$.
+Normalize the restrictions individually by positive norms, choosing
+arbitrary unit factors for zero restrictions. For a unit vector $z$
+and an approximation $w$, normalizing $w$ increases the error by
+at most $\big|1-\|w\|\big|\le\|z-w\|$, also for $w=0$. This gives
+\eqref{eq:sliceerr}. For the second assertion average the sum of the
+squared errors at the base and at all its one-address changes over
+a uniform base. Each address word occurs with the same multiplicity.
+\end{proof}
+
+Use this base as coordinates for the messages. In these coordinates
+write $c(z)$ for $C_a(z)$. Normalize the output labels as in
+\eqref{eq:normalized} by permutations of the local alphabet. For
+$i\in X$, a change of address gives a form
+\[
+ x_i+\lambda(x_{X\setminus\{i\}})+\mu(y)
+\]
+in base symbols $z=(x,y)$. The restrictions $\mu$ of the available
+forms at $i$ span the dual of $\F_p^Y$. We will move one message
+relative to a second message while keeping the second fixed.
+
+\begin{lemma}\label{lem:shear}
+Let $F(z,z')=c(z)c(z')$. For each $i\in X$ and each available $\mu$
+as above, the permutation
+\[
+ T(z,z')=\bigl(z+\mathbf e_i\mu(y-y'),z'\bigr)
+\]
+satisfies $\|F-F\circ T\|_2=O_n(\sqrt{E(v)})$, where $\mathbf e_i$
+is the coordinate unit vector. The same conclusion holds with the
+roles of $X$ and $Y$ reversed.
+\end{lemma}
+\begin{proof}
+Use the changed address in the first copy and the base in the second.
+Exchange the $Y$ symbols of the two copies, then invert the address
+maps. In base symbols this permutation is
+\[
+ S_\mu\big((x,y),(x',y')\big)
+   =\big((x+\mathbf e_i\mu(y-y'),y'),(x',y)\big).
+\]
+Indeed all the other $X$ symbols of the first copy stay fixed, so
+the term $\lambda$ cancels. In the two address arrays the approximant
+is $(A_u\otimes B_w)\otimes(A_{u'}\otimes B_w)$. It is unchanged by
+the exchange, with the same $B_w$ in both copies. Its distance to
+the two-copy array is at most the sum of the two errors from
+Lemma~\ref{lem:slices}. By the triangle inequality $F$ is therefore
+invariant under $S_\mu$ up to $O_n(\sqrt{E(v)})$ in norm. Use two
+base copies for $S_0$ and compose $S_0 S_\mu$ to get $T$.
+\end{proof}
+
+\begin{proposition}\label{prop:concentration}
+For every such $v$ one has
+\[
+ 1-\max_z |c(z)|^2\ \le\ O_n(p^2 E(v))+\frac1m .
+\]
+In particular a minimizer in \eqref{eq:doublemax} has a coefficient
+of modulus $1-o(1)$ uniformly in the choice of bases.
+\end{proposition}
+\begin{proof}
+For $D\in\SL_n(\F_p)$ put
+\[
+ T_D(z,z')=(z'+D(z-z'),z').
+\]
+These permutations form an action. Norm errors under composition add,
+and inversion preserves the error. Since $p$ is prime, each scalar
+multiple of a shear form can be realized by at most $p-1$ additions.
+For each $i$, shears with that target and source on the opposite side
+add their forms under composition. Spanning thus realizes
+$D=1+b\mathbf e_i\mathbf e_k^{\mathsf T}$ for opposite-side indices
+with error $O_n(p\sqrt{E(v)})$. For distinct indices $i,k$ on the
+same side, use $j$ on the opposite side and the commutator
+\[
+ [1+bE_{ij},1+E_{jk}]=1+bE_{ik},
+ \qquad E_{ij}=\mathbf e_i\mathbf e_j^{\mathsf T}.
+\]
+Every element of $\SL_n(\F_p)$ is a product of $O_n(1)$ such elementary
+matrices. For clarity, a zero pivot can be cleared by adding a lower
+row with a nonzero entry in the column. Elimination above and below
+successive pivots leaves a diagonal matrix of determinant one. Each
+two-coordinate diagonal $\operatorname{diag}(d,d^{-1})$ is
+$W(d)W(-1)$ with
+$W(d)=(1+dE_{12})(1-d^{-1}E_{21})(1+dE_{12})$
+on those coordinates, and $n-1$ pairs suffice.
+
+Average $F\circ T_D$ over the group. The resulting function $\bar F$
+equals $c(z)^2$ on the diagonal. With $z'$ fixed, the group acts
+transitively on $z\ne z'$ since a nonzero first column can be
+completed to a determinant-one basis. Thus off the diagonal
+\[
+ \bar F(z,z')=\frac{c(z')}{m-1}\sum_{w\ne z'}c(w)
+             =-\frac{c(z')^2}{m-1}.
+\]
+The average is an orthogonal projection in the counting norm. Hence
+\[
+ 1-\frac m{m-1}\sum_z|c(z)|^4
+  =\|F-\bar F\|_2^2=O_n(p^2 E(v)).
+\]
+This gives $1-\max_z|c(z)|^2\le 1/m+O_n(p^2E(v))$.
+For a minimizing vector $E(v)\le1/m$ by the tile test, and
+$p^2/m=p^{2-n}$ tends to zero.
+\end{proof}
+
+\section{The normal component at a tile}\label{sec:local}
+Translating all messages by a fixed vector is implemented by local
+permutations of the symbols, preserving both $U$ and $s$. Center a
+minimizing vector at a largest coefficient and choose its phase so
+that
+\begin{equation}\label{eq:center}
+ v=a e(0)+\sum_{t\ne0}w_t e(t),\qquad
+ r=\|w\|_2,\quad a=\sqrt{1-r^2},\quad \one^*w=-a.
+\end{equation}
+By Proposition~\ref{prop:concentration}, $r=o(1)$. For a subset
+$S$ of the parties write $S^c=I\setminus S$ and define
+\[
+ e_S(t)=\bigotimes_{i\in S} e_i(t),\qquad
+ b_S(t)=\langle e_S(0),e_S(t)\rangle
+   =\prod_{i\in S}\frac{\#\{j:g_{ij}^{\mathsf T}t=0\}}{n}.
+\]
+The overlap of the local factors at $t,u$ is $b_S(t-u)$.
+For $S=X,Y$ introduce matrices on the $m-1$ nonzero messages,
+\begin{equation}\label{eq:kernel}
+ K_S(t,u)=b_S(t)b_S(u)b_{S^c}(t-u),\qquad C=K_X+K_Y .
+\end{equation}
+
+\begin{lemma}\label{lem:rows}
+The matrices $K_S$ are positive semidefinite with nonnegative
+entries. They satisfy
+\begin{align}
+ K_S\one&=b_S,\qquad
+ \one^*K_S\one=m p^{-|S|}-1, \label{eq:sum}\\
+ K_X K_Y&=0,\qquad 0\le C\le(1-1/n)1. \label{eq:norm}
+\end{align}
+In vector expressions $b_S$ is restricted to nonzero messages.
+\end{lemma}
+\begin{proof}
+The matrix $K_S$ is the Gram matrix of the projections of the
+$e(t)$ onto the space with the $S$ factor fixed to $e_S(0)$.
+On all messages one has
+\begin{equation}\label{eq:convolution}
+ \sum_u b_S(u)b_{S^c}(t-u)=1 .
+\end{equation}
+Choose one random address independently and uniformly at every
+party. The equations that the readings of $u$ be zero on $S$ and
+equal those of $t$ on $S^c$ have exactly one solution. Taking the
+expected count gives \eqref{eq:convolution}. For $t\ne0$ the product
+$b_S(t)b_{S^c}(t)$ vanishes by \eqref{eq:trans}, so omitting $u=0$
+after multiplying by $b_S(t)$ does not change the row sum. Also
+$\sum_{t\ne0} b_S(t)=p^{n-|S|}-1$ by independence of the selected
+forms. The two matrices have disjoint row and column supports.
+For $t\ne0$ each party has at least one nonzero reading since its
+forms span. Thus every row sum of $C$ is at most $1-1/n$, proving
+\eqref{eq:norm}.
+\end{proof}
+
+Use orthonormal bases starting with $e_X(0)$ and $e_Y(0)$ to write
+the coefficient matrix in blocks
+\[
+ \begin{pmatrix}a&y^*\\ x&Z\end{pmatrix}.
+\]
+The projected parts of the remaining tiles lie in the first row or
+the first column, and are orthogonal to the corner entry. Hence
+\begin{equation}\label{eq:tangent}
+ \tau^2:=\|x\|^2+\|y\|^2=w^*Cw,\qquad
+ \|Z\|_{\mathrm F}^2=w^*(1-C)w ,
+\end{equation}
+where $\|\cdot\|_{\mathrm F}$ denotes the Frobenius norm.
+
+\begin{lemma}\label{lem:normal}
+For $r\le1/4$ one has
+\[
+ E(v)=r^2-\tau^2+O(r\tau^2)
+\]
+with an absolute constant. In particular at a minimizer
+$r=O_n(m^{-1/2})$.
+\end{lemma}
+\begin{proof}
+Replace the lower block $Z$ by $xy^*/a$ to get a rank-one matrix.
+Its squared error is at most
+$\|Z\|_{\mathrm F}^2+2r\|x\|\|y\|/a+\|x\|^2\|y\|^2/a^2$.
+For the other inequality take arbitrary unit test vectors and let
+$u,v'$ be the norms of their parts off the first coordinate. The
+product of the absolute first coordinates is at most
+$1-(u^2+(v')^2)/2$. Bounding the contribution of $Z$ by $ruv'$ gives
+\[
+ \sigma(v)\le a+\sup_{d\ge0}
+      \{\tau d-(a-r)d^2/2\}=a+\frac{\tau^2}{2(a-r)},
+\]
+using $d^2=u^2+(v')^2$. Squaring and using $\tau\le r$ gives the
+desired lower bound for $E(v)$. At a minimizer, $r=o(1)$ and
+\eqref{eq:norm} gives $E(v)\ge r^2/(2n)$ for sufficiently large $p$.
+The tile test now gives the conclusion.
+\end{proof}
+
+Let $k=\min(|X|,|Y|)$. The order of the remainder in
+Lemma~\ref{lem:normal} retains $\tau^2$. Replacing it by $r^2$ would
+lose precision on an equal cut. Define
+\[
+ R(\lambda)=\one^*(1-\lambda C)^{-1}\one,\qquad R=R(1).
+\]
+For $|\lambda-1|\le1/(2n)$ the inverses have norm at most $2n$,
+and diagonalizing $C$ gives
+\begin{equation}\label{eq:res}
+ |R(\lambda)-R|\le 4n^2|\lambda-1|\,\one^* C\one
+   = O_n(|\lambda-1|\,m p^{-k}).
+\end{equation}
+
+\begin{proposition}\label{prop:resolvent}
+For fixed $n$ the witness gap on any cut satisfies
+\[
+ \varepsilon_{X|Y}
+   =R^{-1}\big(1+O_n(m^{-1}+m^{-1/2}p^{-k})\big).
+\]
+\end{proposition}
+\begin{proof}
+At a minimizer take $\lambda=1+c_n m^{-1/2}$ with $c_n$ large
+enough for Lemma~\ref{lem:normal} to give
+\[
+ E(v)\ge w^*(1-\lambda C)w
+     \ge \frac{|\one^*w|^2}{R(\lambda)}
+     =\frac{1-O_n(m^{-1})}{R(\lambda)} .
+\]
+Here the middle step is weighted Cauchy--Schwarz. For the reverse
+bound set $w_0=-(1-C)^{-1}\one/R$. Its sum is $-1$,
+$w_0^*(1-C)w_0=1/R$, and $\|w_0\|=O_n(m^{-1/2})$ since $R\ge m-1$.
+Also
+\[
+ w_0^* Cw_0 \le n^2 R^{-2}\one^* C\one=O_n(m^{-1}p^{-k}).
+\]
+Normalize the vector with coefficients $(1,w_0)$ and apply
+Lemma~\ref{lem:normal}. Together with \eqref{eq:res} and
+$m-1\le R\le n(m-1)$ this proves the claim.
+\end{proof}
+
+\section{A collision probability for the first correction}\label{sec:expansion}
+For $S=X,Y$ let $d=|S|$. Choose a uniform address at each party in
+$S$ independently. Let $L$ be the span of the $d$ selected columns,
+and write $\pi_L$ for the probability of this span. Put
+\[
+ \rho_S=\sum_L\pi_L^2 .
+\]
+This is the probability that two independent selections give the
+same subspace. Each $L$ contains at most $d$ members of any one local
+basis. Consequently $\rho_S\le\max_L\pi_L\le(d/n)^d<1$.
+
+\begin{lemma}\label{lem:collision}
+One has
+\[
+ \one^*(1-K_S)^{-1}\one
+    =m-1+\frac{m p^{-d}-1}{1-\rho_S}+O_n(m p^{-d-1}) .
+\]
+\end{lemma}
+\begin{proof}
+Write $b=b_S$, $K=K_S$, $\rho=\rho_S$. We claim
+\begin{equation}\label{eq:near}
+ K b\ge \rho b\ \text{entrywise},\qquad
+ \|K b-\rho b\|_1\le m p^{-d-1}.
+\end{equation}
+For the first assertion fix $t$ with $b(t)>0$. Choose all the
+addresses randomly as in \eqref{eq:convolution} and let $u$ solve the
+mixed equations there. Since $b_{S^c}(t)=0$, this $u$ is always
+nonzero. It annihilates the selected span $L$ on $S$, so
+$b(u)\ge\pi_L$. Thus
+$(Kb)(t)=b(t)\ex b(u)\ge b(t)\ex\pi_L=\rho b(t)$.
+
+By symmetry and $K\one=b$, the sum of the excess entries is
+$\sum_{t\ne0}(b(t)^2-\rho b(t))$. To evaluate the square, draw two
+independent spans $L,L'$. Their common annihilator has size
+$p^{n-d}$ if they agree and at most $p^{n-d-1}$ otherwise.
+Subtracting the origin gives
+\[
+ \sum_{t\ne0} b(t)^2
+ \le \rho(m p^{-d}-1)+(1-\rho)(m p^{-d-1}-1).
+\]
+This proves \eqref{eq:near}. Now
+\[
+ (1-K)\left(\one+\frac{b}{1-\rho}\right)
+   =\one-\frac{K b-\rho b}{1-\rho}.
+\]
+The inverse has $\ell^1$ operator norm at most $n$ by the column
+sums of $K$ and the geometric series. Apply the inverse and sum.
+\end{proof}
+
+\begin{theorem}[Expansion on each cut]\label{th:cut}
+Under the hypotheses of Theorem~\ref{th:gap}, put
+$k=\min(|X|,|Y|)$. Then
+\begin{equation}\label{eq:cut}
+ \varepsilon_{X|Y}
+ =p^{-n}\left(1-p^{-k}
+   \sum_{\substack{S\in\{X,Y\}\\ |S|=k}}
+       \frac{1}{1-\rho_S}
+   +O_n(p^{-k-1})\right).
+\end{equation}
+For an MDS array, $\rho_S=n^{-|S|}$.
+\end{theorem}
+\begin{proof}
+Since $K_X K_Y=K_Y K_X=0$,
+\[
+ (1-C)^{-1}=(1-K_X)^{-1}+(1-K_Y)^{-1}-1 .
+\]
+Apply Lemma~\ref{lem:collision} and divide the resulting $R$ by $m$.
+The terms for sides larger than $k$ contribute $O_n(p^{-k-1})$.
+The same bound holds for $m^{-1}+m^{-1/2}p^{-k}$ since $n\ge3$
+and $k\le n/2$. Inverting the scalar expansion in
+Proposition~\ref{prop:resolvent} proves \eqref{eq:cut}. In an MDS
+array distinct selections on $S$ have distinct spans. Otherwise
+$d+1\le n$ columns would be dependent. The $n^d$ spans thus have
+equal probabilities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Singleton selections always give $n$ distinct lines. Each singleton
+cut therefore has coefficient $n/(n-1)$ at order $p^{-1}$ inside
+the parentheses. Every other cut has its first correction at
+order $p^{-2}$ or smaller. The constant in each estimate depends
+only on $n$, proving the assertion about minimizing cuts and the
+value of $\varepsilon_G$. The distance assertion follows from
+Lemma~\ref{lem:normal} and \eqref{eq:center}.
+\end{proof}
+
+For $n=4$ and a balanced cut, an MDS array has coefficient $32/15$
+at order $p^{-2}$ inside the parentheses. In the sparse construction
+the two forms at each party involving only that pair of coordinates
+give four selections with identical span. Thus collisions change the
+coefficient even at fixed local dimensions. Section~\ref{sec:checks}
+evaluates this example.
+
+For the state $\rho=(1-P)/(m-1)$ the witness $P-\varepsilon_G\,\mathrm{Id}$
+detects a share $t$ of white noise in
+$(1-t)\rho+t\,\mathrm{Id}/\dim\cH$ precisely when
+\[
+ t<\frac{\dim\cH}{\dim\cH-m+1}\varepsilon_G,
+ \qquad \cH=\bigotimes_i\cH_i .
+\]
+This is the threshold for this particular witness. Determining the
+boundary of the full biseparable set would require a separate argument.
+
+\section{The measurement ratio for many copies}\label{sec:copies}
+Fix $X|Y$ and write $\varepsilon=\varepsilon_{X|Y}$. In this section
+$G=1-P$, $D=\dim\cH$, $d_P=D-m+1$ and $d_G=m-1$. Consider the
+constant $\kappa_l$ of Li~\cite[eqs.~(50)--(56)]{li}. It is the
+largest constant for which
+\begin{equation}\label{eq:kop}
+ \operatorname{Tr}\bigl(T(P/d_P)^{\otimes l}\bigr)
+ \ \ge\ \kappa_l\operatorname{Tr}\bigl(T(G/d_G)^{\otimes l}\bigr)
+\end{equation}
+holds for every separable effect $T$ across the cut that groups all
+$l$ copies on each side. A separable positive operator is a sum of
+positive tensor products across this cut. The inequality is homogeneous,
+so the upper bound $T\le 1$ on effects is immaterial. It suffices to
+test product vectors, allowing arbitrary entanglement \emph{within}
+either group. Directly,
+\[
+ \kappa_1=\frac{d_G}{d_P}\frac{\varepsilon}{1-\varepsilon}.
+\]
+Cheng, Winter and Yu~\cite[Definition 19 and Proposition 20]{cwy} studied separable
+discrimination for unextendible product bases. Their multiplicative
+quantity uses a maximum over individual basis outcomes. Here a
+ratio involves the probabilities of two complementary projectors.
+Conditioning on $P$ is legitimate for a product test on the remaining
+copies because $P$ is separable. Conditioning on $G$ could create
+entanglement. We first replace $G$ by a separable operator, then undo
+the replacement by a finite alternating sum.
+
+\begin{theorem}\label{th:copies}
+For the tile families above with $\varepsilon>0$, including the
+nonlinear constructions, one has
+\begin{equation}\label{eq:window}
+ \kappa_l=\kappa_1^l
+ \quad\text{for all positive integers }\ l\le 2/\varepsilon-1 .
+\end{equation}
+In particular this holds through $2q^n-1$ copies. For arbitrary $l$,
+\begin{equation}\label{eq:allcopies}
+ \left(\frac{d_G}{d_P}\varepsilon\right)^l\le \kappa_l\le \kappa_1^l .
+\end{equation}
+Under the prime-field assumptions of Theorem~\ref{th:gap}, the
+exponent in Li's equation~(56), using natural logarithms, satisfies
+\begin{align}
+ \xi_{X|Y}
+   &:=-\lim_{l\to\infty}l^{-1}\log\kappa_l \notag\\
+   &= n\log p+\log(n^n-1)
+      + p^{-k}\!\!\sum_{\substack{S\in\{X,Y\}\\ |S|=k}}
+            \frac{1}{1-\rho_S}
+      +O_n(p^{-k-1}).\label{eq:exponent}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For a fixed product test vector of unit norm denote expectations by
+brackets. For a subset $J$ of copies, use $P$ on $J$ and identity on
+the others. Inserting $P$ at one further position multiplies this
+expectation by at least $\varepsilon$. Indeed, each already inserted
+factor is separable. Expanding these factors into positive product
+terms and contracting all positions except the new one leaves a
+positive separable operator there. On it $P$ has expectation at least
+$\varepsilon$ times the trace. Thus $\langle P^{\otimes l}\rangle
+\ge\varepsilon^l$, and $\langle G^{\otimes l}\rangle\le1$ gives the
+lower bound in \eqref{eq:allcopies}. The upper bound follows by
+repeating a minimizing one-copy product.
+
+More generally let $c>0$ be such that $H=G+cP$ is separable.
+We can take $c=1/2$ since
+\[
+ G+\tfrac12P=\tfrac12\big(P_U+1-|s\rangle\langle s|\big).
+\]
+Here $P_U$ is a sum of product projectors, and $1-|s\rangle\langle s|$
+has a product basis obtained by completing each factor of $s$.
+For a positive separable operator $Z$ on one copy,
+\[
+ \operatorname{Tr}(ZP)\ge\beta\operatorname{Tr}(ZH),
+ \qquad \beta=\frac{\varepsilon}{1-\varepsilon+c\varepsilon}.
+\]
+This follows by substituting $H=1+(c-1)P$ and clearing the positive
+denominator.
+
+Let $\mu_j$ be the average expectation of a tensor with $j$ factors
+$P$ and $l-j$ factors $H$, over all placements. Both types of factors
+are separable. As above, replacing one $H$ by $P$ gives
+$\mu_{j+1}\ge\beta\mu_j$ after averaging. Put $r_j=\mu_j/\beta^j$.
+Then $r_j$ is nondecreasing, and
+\[
+ \langle G^{\otimes l}\rangle
+   =\sum_{j=0}^l \binom{l}{j}(-c\beta)^j r_j .
+\]
+If $lc\beta\le1$, the unsigned coefficients decrease, so all partial
+sums $s_j=\sum_{i=0}^j\binom{l}{i}(-c\beta)^i$ are nonnegative.
+Summation by parts gives
+\begin{align*}
+ \langle G^{\otimes l}\rangle
+   &=(1-c\beta)^l r_l-\sum_{j=0}^{l-1}s_j(r_{j+1}-r_j)\\
+   &\le \left(\frac{1-\varepsilon}{\varepsilon}\right)^l
+             \langle P^{\otimes l}\rangle .
+\end{align*}
+For $c=1/2$ the required condition is exactly $l\le 2/\varepsilon-1$.
+Use $\varepsilon\le q^{-n}$ to get the stated universal window.
+
+Tensoring tests gives $\kappa_{l+j}\le\kappa_l\kappa_j$, so the limit
+exists by superadditivity of $-\log\kappa_l$ and is finite by
+\eqref{eq:allcopies}. The two resulting bounds on the exponent
+differ by $-\log(1-\varepsilon)=O_n(p^{-n})$ in the prime-field
+regime. Since $d_P/d_G=n^n-1+O_n(p^{-n})$, substitution of
+\eqref{eq:cut} proves \eqref{eq:exponent}.
+\end{proof}
+
+\section{Finite examples and scope of verification}\label{sec:checks}
+The balanced four-party example admits a direct count. At parties
+$i<j$ the two readings supported on the pair at either party give
+four choices with one common span. For an outside index $k$ there
+are three selections using only the pair and $k$ and using $k$ at
+least once in a weight-two form, with neither reading a singleton.
+They correspond to both arrows going to $k$ or one of the two paths
+to $k$. Their spans are the planes defined dually by prescribing the
+ratios of $z_i,z_j$ to $z_k$ in the common nullspace. Exactly one of
+\[
+ a_{ik}=a_{ij}a_{jk},\qquad a_{jk}=a_{ji}a_{ik}
+\]
+holds, as seen by placing $k$ before, between or after $i,j$. Thus
+two of the three spans coincide. The two further selections for $k$
+with a singleton have one of these ratios zero and are distinct.
+Selections using both outside indices give distinct pairings, and
+different sets of outside indices are distinguished by the union of
+the column supports. Altogether the multiplicities are $4,2,2$ and
+eight ones. Thus $\rho_S=(16+4+4+8)/256=1/8$, giving $16/7$ in
+\eqref{eq:cut}, compared with $32/15$ for an MDS array.
+
+The companion program \texttt{collisions.py} counts these spans by
+finite-field row reduction. It also encloses $R/m$ by summing the
+first 36 nonconstant terms of each matrix geometric series.
+It groups nonzero messages into orbits under common scalar
+multiplication. This is exact since $K_S(bt,bu)=K_S(t,u)$ for
+$b\ne0$ and the initial vector is constant. If the last scalar
+term is $a$ and the maximum row sum is $d<1$, the omitted sum is
+at most $ad/(1-d)$ by positivity. These intervals apply to $R/m$. To pass to the nonlinear minimum
+one needs the error term of Proposition~\ref{prop:resolvent}.
+
+\begin{center}
+\begin{tabular}{llll}
+\hline
+Array & $p$ & Cut & Interval for $R/m$\\
+\hline
+Sparse & $5$ & $1|2$ & $[1.394171368,1.394171369]$\\
+Sparse & $5$ & $2|2$ & $[1.099843816,1.099843817]$\\
+Sparse & $7$ & $2|2$ & $[1.050616247,1.050616248]$\\
+Evaluation & $17$ & $2|2$ & $[1.007512403,1.007512404]$\\
+\hline
+\end{tabular}
+\end{center}
+
+For the evaluation example use the columns $(1,t,t^2,t^3)^{\mathsf T}$
+at $t=0,\ldots,15$ in consecutive groups of four. Each displayed
+cut uses the first parties on the left. The program \texttt{arrays.py}
+checks small prime powers and the two failure modes of the construction.
+For $n=3$, $q=16$ it compares gains of orders $3$ and $15$.
+The former generate $\F_4$ and give $4096+5\cdot64+1=4417$
+rays, the latter give $4097$. The program \texttt{swaps.py} checks
+the coordinate calculation of Lemma~\ref{lem:shear} on 843750
+paired instances and the alternating sum at selected copy numbers.
+
+The Lean files formalize the central obstruction in
+Theorems~\ref{th:span} and~\ref{th:recover}. The theorem
+\texttt{ProductTile.chart\_no\_extension} takes two linear coordinate
+charts in base symbols. Its hypotheses are standard base coordinates,
+injectivity when the other side is fixed, local spanning, a nonzero
+coefficient array and factorization on all address slices. It concludes
+that the coefficient sum is nonzero. The formal argument selects
+recovery readings by restricting the dual span and extracting a
+basis, then uses line counts and cancellation. Passing from the
+physical Hilbert spaces to these charts, the converse, the product
+locus, the dimension estimates and the quantitative results are
+proved in the text.
+
+The argument leaves several questions open. The dimension bounds for
+linear arrays differ by a logarithmic factor. The proof of
+Proposition~\ref{prop:concentration} uses prime-field addition to
+generate arbitrary shears. For a general extension field one would
+have to account for the additional product rays in
+Theorem~\ref{th:locus}. It would also be useful to determine whether
+\eqref{eq:window} persists at every copy number for a fixed array.
+
+\section*{Acknowledgment}
+Astra, an OpenAI AI assistant, selected the questions from Li's paper,
+developed the proofs and constructions, searched related literature,
+wrote the manuscript and implemented and ran the Lean and finite checks.
+The proof over extension fields makes use of the distinction between
+a rectangular union and a splittable one in Shi, Zhang and Chen's
+criterion.
+
+\begin{thebibliography}{9}
+\bibitem{bennett} C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor,
+J. A. Smolin and B. M. Terhal,
+\href{https://arxiv.org/abs/quant-ph/9808030}{Unextendible product bases and bound entanglement},
+\emph{Phys. Rev. Lett.} \textbf{82} (1999), 5385--5388.
+\bibitem{cwy} H.-C. Cheng, A. Winter and N. Yu,
+\href{https://arxiv.org/abs/2011.13063v2}{Discrimination of quantum states under locality constraints in the many-copy setting},
+arXiv:2011.13063v2 (2023), Definition 19 and Proposition 20.
+\bibitem{li} M.-S. Li,
+\href{https://arxiv.org/abs/2608.09504v1}{Genuinely unextendible product bases from maximum distance separable codes},
+arXiv:2608.09504v1 (2026), Theorems 1 and 3, eqs.~(39), (50)--(56)
+and the concluding questions on p.~5.
+\bibitem{three} F. Shi, G. Bai, X. Zhang, Q. Zhao and L. Li,
+\href{https://arxiv.org/abs/2608.12785v1}{A minimum-cardinality genuinely unextendible product basis in three qutrits},
+arXiv:2608.12785v1 (2026).
+\bibitem{tiles} F. Shi, X. Zhang and L. Chen,
+\href{https://arxiv.org/abs/2003.03898v2}{Unextendible product bases from tile structures and their local entanglement-assisted distinguishability},
+arXiv:2003.03898v2 (2020), Theorem 3.
+\end{thebibliography}
+\end{document}
