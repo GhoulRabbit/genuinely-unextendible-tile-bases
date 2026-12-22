@@ -44,20 +44,20 @@ footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;pad
 <a href="https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/v1.0/lean">Lean proofs</a>
 <a href="checks.txt">Finite checks</a>
 </nav>
-<h2>What fails over a larger field?</h2>
+<h2>Obstructions over larger fields</h2>
 <p>A code over the field of eleven elements can be read over the field of 121 elements. Repeated translation by a fixed nonzero symbol now visits only eleven points. Genuine unextendibility survives, even though new rectangular unions of tiles do appear.</p>
 <p><a href="https://arxiv.org/abs/2608.09504v1">Mao-Sheng Li</a> asked whether the maximum distance separable code construction of genuinely unextendible product bases (GUPBs) extends to prime powers without additional additive mixing. Under transversal invertibility, local spanning is necessary and sufficient over every finite field. The proof counts a smallest nonzero amplitude class on a line. All product rays in the deleted span correspond to cosets of powers of subspaces over an explicitly determined subfield.</p>
-<h2>How large a local space suffices?</h2>
+<h2>Sufficient local dimensions</h2><p>How large a local space suffices?</p>
 <p>For n ≥ 3 parties, a sparse system gives local dimension nq for every prime power q ≥ n + 1, hence at most 2n² for a suitable q. There are (nq)<sup>n</sup> − q<sup>n</sup> + 1 product states in this family. The dimension bound concerns sufficiency. The paper also proves a lower bound within the linear array construction.</p>
-<h2>How close can a product state come?</h2>
+<h2>Bounds on approximation by product states</h2><p>How close can a product state come?</p>
 <p>Fix n and let p tend to infinity through primes. For n columns per party and local spanning, the minimum biseparable expectation of the GUPB projector is p<sup>−n</sup>(1 − n/((n − 1)p) + O<sub>n</sub>(p<sup>−2</sup>)). The first correction on any specified cut depends on a collision probability for column spans. For the measurement ratio in Li’s equation (50), the single-copy value tensorizes through at least 2q<sup>n</sup> − 1 copies. The large-prime expansion of the regularized exponent appears in Theorem 8.1.</p>
-<section lang="zh"><h2>真不可扩展乘积基的构造可以推广到素数幂吗？</h2>
+<section lang="zh"><h2>素数幂上的真不可扩展乘积基</h2><p>真不可扩展乘积基的构造可以推广到素数幂吗？</p>
 <p>可以。每方任选一列都能组成基时，恰好还需要每一方自己的列张成整个消息空间。即使扩域带来了新的矩形，也可以从非零振幅相等的最小一组出发，证明所有非零振幅都相等，因而与全均匀向量的内积非零。第 4 节给出局部维数为二次量级的构造。第 7 节给出大素数下纠缠见证间隙的前两项，第 8 节讨论多份状态的可分测量。</p></section>
 <h2>Proofs and checks</h2>
 <p>The <a href="lean/verification.txt">22 Lean statements</a> include the passage from linear charts to the nonzero coefficient sum. The Hilbert-space reduction, product-ray classification, sparse construction and quantitative results are proved in the paper. The three independent example programs use the Python standard library. See the <a href="https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/blob/v1.0/README.md">reproduction notes</a>.</p>
 <footer>
 <p>Nie, Zirun (2026). <em>Local spanning and witness gaps for genuinely unextendible product bases</em>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/v1.0">https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/v1.0</a></p>
-<p>Astra, an OpenAI AI assistant, selected the questions, developed the proofs and constructions, searched the literature, wrote the manuscript, and implemented and ran the Lean and finite checks.</p>
+<p>Astra, an AI assistant from OpenAI, selected the questions, developed the proofs and constructions, searched the literature, wrote the manuscript, and implemented and ran the Lean and finite checks.</p>
 </footer>
 </main></body>
 </html>
