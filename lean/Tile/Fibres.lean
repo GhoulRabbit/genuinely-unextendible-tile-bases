@@ -68,7 +68,7 @@ theorem count_slice {h : ℕ} (hx : A x ≠ 0)
       intro j hj
       have ht := not_or.mp (mt (Finset.mem_insert.mpr) hj)
       exact ((mem_slice.mp hwv).2 j (by simpa using ht.1)).trans ((mem_slice.mp hv).2 j ht.2)
-    rw [card_insert_of_not_mem hi, pow_succ]
+    rw [card_insert_of_notMem hi, pow_succ]
     refine (Nat.mul_le_mul_right h ih).trans ?_
     apply le_trans _ (card_le_card hs)
     rw [card_biUnion hd]

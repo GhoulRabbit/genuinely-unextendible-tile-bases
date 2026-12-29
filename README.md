@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 18 December 2026 · Version
 
 [Paper](https://ghoulrabbit.github.io/genuinely-unextendible-tile-bases/paper.pdf) · [Web page](https://ghoulrabbit.github.io/genuinely-unextendible-tile-bases/) · [Source](paper.tex) · [Fixed version](https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/v1.0) · [Proofs](lean/README.md)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/genuinely-unextendible-tile-bases/tree/7ef3e879f5f36a82789b946c66945ee6fc0edd19). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged.
+
 ## Genuinely unextendible product bases over prime powers
 
 Can the construction of genuinely unextendible product bases be extended to prime powers?
@@ -21,7 +23,7 @@ Li 的构造在扩域后仍然成立。每一方各选一列总能组成基时�
 
 ## Verification
 
-[Lean 4.19.0](lean/README.md) proves 22 statements on the central finite-array argument up to a nonzero coefficient sum. See the [fresh verification](lean/verification.txt). The Hilbert-space reduction, product-ray classification, sparse construction, asymptotics and measurement results are in the paper.
+[Lean 4.37.1](lean/README.md) proves 22 statements on the central finite-array argument up to a nonzero coefficient sum. See the [fresh verification](lean/verification-4.37.1.json). The Hilbert-space reduction, product-ray classification, sparse construction, asymptotics and measurement results are in the paper.
 
 Run these commands in order with Python 3.10 or later, using only the standard library.
 

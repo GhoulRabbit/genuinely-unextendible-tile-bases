@@ -68,9 +68,9 @@ theorem total_nonzero [CharZero R] [NoZeroDivisors R] {x : X → Q} (hx : A x �
     apply sum_congr rfl
     intro y _
     by_cases hy : A y ≠ 0
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       exact hflat y hy
-    · rw [if_neg hy]
+    · rw [ite_eq_right hy]
       exact not_not.mp hy
   have hn : 0 < (live A).card := card_pos.mpr ⟨x,mem_live.mpr hx⟩
   rw [ht, sum_const, nsmul_eq_mul]
